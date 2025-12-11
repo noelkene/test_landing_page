@@ -1,0 +1,12 @@
+{
+  "name": "clipstream-landing",
+  "version": "1.0.0",
+  "description": "Video Clipping Service Landing Page",
+  "scripts": {
+    "start": "node api/index.js"
+  },
+  "dependencies": {
+    "resend": "^2.1.0",
+    "dotenv": "^16.3.1"
+  }
+}
