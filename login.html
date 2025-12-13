@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ClipStream</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top center, rgba(139, 92, 246, 0.1) 0%, #0f0f0f 70%);
+        }
+
+        .auth-box {
+            background: var(--color-surface);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: var(--radius-sm);
+        }
+
+        input:focus {
+            border-color: var(--color-brand-primary);
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2 class="text-gradient">Welcome Back</h2>
+            <p style="margin-bottom: 2rem;">Login to manage your clips</p>
+
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email address" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+                Don't have an account? <a href="signup.html" style="color: var(--color-brand-secondary);">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- ES Module Shims for direct browser support if needed, assuming build step or native support -->
+    <script type="module">
+        import { supabase } from './supabaseClient.js';
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+
+            btn.innerText = 'Logging in...';
+            btn.disabled = true;
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                alert(error.message);
+                btn.innerText = originalText;
+                btn.disabled = false;
+            } else {
+                window.location.href = '/dashboard/index.html'; // Redirect to dashboard
+            }
+        });
+    </script>
+</body>
+
+</html>
